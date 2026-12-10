@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import uuid
+from typing import Optional, Set, Dict, List, Union
 from datetime import datetime, timedelta
 
 from aiogram import Bot, Dispatcher, Router, F, types
@@ -26,12 +27,12 @@ DB_FILE = "database.json"
 TMP_DIR = "tmp_broadcast"   # сюда скачиваются фото для /notification
 
 MAIN_ADMIN_ID: int = 1020432840          # замените на свой Telegram ID
-ADMIN_IDS: set[int] = {MAIN_ADMIN_ID}   # для проверок доступа
+ADMIN_IDS: Set[int] = {MAIN_ADMIN_ID}   # для проверок доступа
 
 # Лимит Telegram на скачивание ботом
 MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024
 
-users_db: dict[int, dict] = {}
+users_db: Dict[int, dict] = {}
 
 bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode='HTML'))
 dp = Dispatcher(storage=MemoryStorage())
@@ -40,7 +41,7 @@ dp.include_router(router)
 
 
 # ========== Реестр инлайн-кнопок ==========
-BUTTONS: dict[str, InlineKeyboardMarkup] = {
+BUTTONS: Dict[str, InlineKeyboardMarkup] = {
     "come_fucksecret": InlineKeyboardMarkup(
         inline_keyboard=[
             [InlineKeyboardButton(text="Перейти в бота", url="https://t.me/FackSecret_bot")]
@@ -355,7 +356,7 @@ async def survey_16(message: types.Message, state: FSMContext):
 
 
 # ========== База клиентов ==========
-def load_database() -> dict[int, dict]:
+def load_database() -> Dict[int, dict]:
     if not os.path.exists(DB_FILE):
         logger.warning(f"{DB_FILE} не найден — база пуста.")
         return {}
@@ -367,7 +368,7 @@ def load_database() -> dict[int, dict]:
         return {}
     if not raw:
         return {}
-    result: dict[int, dict] = {}
+    result: Dict[int, dict] = {}
     for key, value in raw.items():
         try:
             uid = int(key)
@@ -394,7 +395,7 @@ def save_database() -> None:
 
 
 # ========== Посты ==========
-def load_posts() -> list[dict]:
+def load_posts() -> List[dict]:
     if not os.path.exists(POSTS_FILE):
         logger.error(f"{POSTS_FILE} не найден.")
         return []
