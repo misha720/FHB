@@ -65,7 +65,7 @@ BUTTONS: Dict[str, InlineKeyboardMarkup] = {
 }
 
 
-def get_keyboard(inline_name: str | None) -> InlineKeyboardMarkup | None:
+def get_keyboard(inline_name: Optional[str]) -> Optional[InlineKeyboardMarkup]:
     if not inline_name:
         return None
     kb = BUTTONS.get(inline_name)
@@ -424,7 +424,7 @@ def load_posts() -> List[dict]:
     return valid
 
 
-def get_post_by_id(post_id: str) -> dict | None:
+def get_post_by_id(post_id: str) -> Optional[dict]:
     for post in load_posts():
         if post.get("id") == post_id:
             return post
@@ -718,7 +718,7 @@ async def notification_inline(message: Message, state: FSMContext):
     await _finish_notification(message, state, inline=inline)
 
 
-async def _finish_notification(message: Message, state: FSMContext, inline: str | None):
+async def _finish_notification(message: Message, state: FSMContext, inline: Optional[str]):
     data = await state.get_data()
     await state.clear()
 
