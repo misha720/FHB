@@ -2,7 +2,7 @@ import asyncio
 import json
 import os
 import uuid
-from typing import Optional, Set, Dict, List, Union
+from typing import Optional, Set, Dict, List, Union, Tuple
 from datetime import datetime, timedelta
 
 from aiogram import Bot, Dispatcher, Router, F, types
@@ -21,7 +21,8 @@ from aiogram.types import (
 from loguru import logger
 
 # ========== Конфигурация ==========
-BOT_TOKEN = "9161808398:AAEK0zJa1fK6aUYBMoRuuJgJuCJX1gZq-K4"
+#BOT_TOKEN = "9064284765:AAGXZSWdY-tyhGmHjQvD17BpW8BtY1NYuJo" # prod
+BOT_TOKEN = "9161808398:AAEK0zJa1fK6aUYBMoRuuJgJuCJX1gZq-K4" # test
 POSTS_FILE = "delayed_sending.json"
 DB_FILE = "database.json"
 TMP_DIR = "tmp_broadcast"   # сюда скачиваются фото для /notification
@@ -457,7 +458,7 @@ async def send_scheduled_post(user_id: int, post: dict) -> bool:
         return False
 
 
-async def broadcast_post(post: dict) -> tuple[int, int]:
+async def broadcast_post(post: dict) -> Tuple[int, int]:
     ok, fail = 0, 0
     ids = list(users_db.keys())
     logger.info(f"Рассылка: {len(ids)} получателей.")
